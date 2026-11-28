@@ -11,7 +11,32 @@ document.addEventListener('DOMContentLoaded', () => {
   // itself is never removed, so pressing play again resumes from the same spot
   // rather than restarting.
 
-  document.querySelectorAll('.project-page-media--video').forEach(media => {
+  // A hero can also play a YouTube video (data-youtube="VIDEO_ID"): the still image
+  // and play button stay until clicked, then the embed replaces them in the same box.
+  document.querySelectorAll('.project-page-media--video[data-youtube]').forEach(media => {
+    media.addEventListener('click', () => {
+      if (media.classList.contains('is-embedded')) return;
+      const iframe = document.createElement('iframe');
+      iframe.className = 'project-page-media-embed';
+      iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(media.dataset.youtube) + '?autoplay=1&rel=0';
+      iframe.title = 'Video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      media.appendChild(iframe);
+      media.classList.add('is-embedded');
+    });
+  });
+
+  // Gallery images that are not in the repo yet show as empty tiles instead of a
+  // broken-image icon; they fill in by themselves once the file is added.
+  document.querySelectorAll('.project-page-gallery-item img').forEach(img => {
+    const markMissing = () => img.parentElement.classList.add('missing');
+    if (img.complete && img.naturalWidth === 0) markMissing();
+    else img.addEventListener('error', markMissing, { once: true });
+  });
+
+  document.querySelectorAll('.project-page-media--video:not([data-youtube])').forEach(media => {
     const src = media.dataset.video;
     if (!src) return;
     let video = null;

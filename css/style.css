@@ -1632,6 +1632,52 @@ html.reduce-motion .about-timeline::before {
   transition: opacity 200ms ease;
 }
 
+/* YouTube hero: embed fills the box once play is clicked */
+.project-page-media-embed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 2;
+}
+
+.project-page-media--video.is-embedded {
+  cursor: default;
+}
+
+.project-page-media--video.is-embedded img,
+.project-page-media--video.is-embedded .project-page-play-button {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Embedded video as a gallery tile */
+.project-page-gallery-item--embed {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.project-page-gallery-item--embed::after {
+  display: none;
+}
+
+.project-page-gallery-item--embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Image not added yet: keep the empty tile, hide the broken icon */
+.project-page-gallery-item.missing img {
+  display: none;
+}
+
+.project-page-gallery-item.missing {
+  pointer-events: none;
+}
+
 /* Story: eyebrow on top, big title left, text right. */
 .project-page-story {
   width: var(--pp-w);
@@ -1727,6 +1773,45 @@ html.reduce-motion .about-timeline::before {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
+}
+
+.project-page-steps {
+  width: var(--pp-w);
+  margin: 0 auto 3rem;
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--pp-line);
+}
+
+.project-page-steps li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--pp-line);
+}
+
+.project-page-steps li > span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--about-terracotta);
+  padding-top: 0.35rem;
+}
+
+.project-page-steps h3 {
+  font-family: 'Bricolage Grotesque', var(--font);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.3rem;
+}
+
+.project-page-steps p {
+  max-width: 620px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(var(--fg-rgb), 0.72);
 }
 
 .project-page-gallery-caption {
