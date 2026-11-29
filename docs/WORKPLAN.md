@@ -31,7 +31,7 @@ Den här filen är arbetets "sparpunkt". Om arbetet avbryts: läs den här filen
 
 ## PR 4: vad Simon behöver lägga in
 
-- Projekt 7 = ArcGIS-rapporten (`projects/project-7.html`). Gamla utrustningsbilder flyttades till `images/projects/project-2/equipment/`.
+- Projekt 7 = ArcGIS-rapporten (`projects/project-7.html`). Gamla utrustningsbilder flyttades till `images/projects/project-2/`.
 - Bildplatser är tomma `<div class="project-page-gallery-item gis-figure-media">` (Figur 1–6, Bilaga 1). Lägg en `<img src="../images/projects/project-7/NAMN.jpg" alt="...">` inuti, så får de lightbox och räknas i faktaraden.
 - PDF: lägg rapporten som `files/sveriges-tillganglighet-till-fots.pdf`.
 - Miniatyrer för projekt 7: `images/carousel/7.jpg` (startsidan) och `images/projects/project-7/hero.jpg` (projects.html). Tills de finns visas en tom ruta.
