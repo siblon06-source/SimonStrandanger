@@ -164,7 +164,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // transparent clone items. flown-in is what the real items get once the
         // reveal finishes, so give it to clones immediately — they should always be
         // visible from the start, no animation to wait for.
-        clone.classList.add('flown-in');
+        // (Revised: clones now stay hidden until the real items fly out — see
+        // revealClones() — otherwise e.g. the project 1 clone next to project 8
+        // shows through before the reveal.)
         clone.style.transform = '';
         clone.style.opacity = '';
         if (before) projectsTrack.insertBefore(clone, projectsTrack.firstChild);
@@ -323,6 +325,10 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => brand.classList.remove('brand-intro'), REVEAL_STAGE_MS * 2);
     }
 
+    function revealClones() {
+      projectsTrack.querySelectorAll('.project-item[aria-hidden="true"]').forEach(c => c.classList.add('flown-in'));
+    }
+
     function playReveal() {
       revealSiteBrand();
       if (anchorItem) anchorItem.classList.add('revealed');
@@ -332,6 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
           item.style.transform = 'translateX(0)';
           item.classList.add('flown-in');
         });
+        revealClones();
         projectsTrack.classList.add('expanded');
         setTimeout(() => {
           revealComplete = true;
