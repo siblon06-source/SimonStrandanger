@@ -49,3 +49,10 @@ Den här filen är arbetets "sparpunkt". Om arbetet avbryts: läs den här filen
 | E | `work/arbeten-rebuild` | Arbeten: erfarenhet, projekt (timeline), utbildning | klar (bilder: images/about/11.png, 12.jpg, 13.png, 9.png) |
 
 Kedja: A → B → C → D → E. Merga i ordning med "Delete branch".
+
+## Omgång 4: enhetliga karusellbilder
+
+- Alla miniatyrer genereras av `python3 tools/make_carousel.py` (monokrom, ljusgrå bakgrund #e6e6e5, motiv centrerat i fast ruta).
+- Utdata: `images/carousel/N.jpg` (porträtt 1120x2000, startsidans karusell) och `images/carousel/wide/N.jpg` (liggande, projects.html).
+- Vill du byta motiv: ändra raden för projektet i `ITEMS` i skriptet och kör det igen. Egenredigerade objektbilder ligger i `tools/carousel-src/`.
+- `images/carousel/9.jpg` (klockan) och `3old.jpg` används inte längre.
